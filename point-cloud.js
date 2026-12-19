@@ -25,22 +25,17 @@
     const rows = width < 550 ? 34 : 56;
 
     // A broad ribbon winds twice around the center and passes over itself
-    // three times. Sample its geometry once so only the light travels.
+    // three times. Cache the lattice, then bend it as a single surface.
     samples = Array.from({ length: count }, (_, i) => {
       const t = tau * i / count;
-      const angle = 2*t - 0.38;
-      const twist = 3*t + 0.45;
       const points = Array.from({ length: rows }, (_, j) => {
         const across = 2*j/(rows-1) - 1;
         const noise = sin(137*t + 93*j);
         const dust = j % 9 === 4;
         const w = across*0.205 + (dust ? 0.095*noise : 0);
-        const radius = 0.71 + 0.30*cos(3*t) + w*cos(twist);
-        const x = radius*cos(angle) - 0.05;
-        const y = radius*sin(angle) - 0.10;
-        const z = 0.46*sin(3*t) + w*sin(twist) + 0.06*(1-across*across);
+        const arch = 0.06*(1-across*across);
         const color = Math.round(3 + 2.3*sin(2*t + 0.8) + 0.65*across);
-        return { x, y, z, color: palette[color], noise, dust, rim: j === 0 || j === rows-1 };
+        return { w, arch, color: palette[color], noise, dust, rim: j === 0 || j === rows-1 };
       });
       return { t, points };
     });
@@ -49,15 +44,29 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    const ca = cos(pitch), sa = sin(pitch), cb = cos(yaw), sb = sin(yaw);
+    const tilt = pitch + 0.24*sin(time*0.54);
+    const turn = yaw + 0.31*sin(time*0.39);
+    const ca = cos(tilt), sa = sin(tilt), cb = cos(turn), sb = sin(turn);
     const vertical = height > width * 1.25;
-    const sx = (vertical ? height : width) * 0.39;
-    const sy = (vertical ? width : height) * 0.39;
+    const sx = (vertical ? height : width) * 0.355;
+    const sy = (vertical ? width : height) * 0.355;
     const size = Math.min(1.5, Math.max(width, height) / 930 + 0.18);
 
     for (const { t, points } of samples) {
       const glow = (0.5 + 0.5*cos(2*t - time*0.85)) ** 9;
-      for (const { x: px, y: py, z: pz, color, noise, dust, rim } of points) {
+      // A wave travels along the spine while the ribbon edges roll around it.
+      const wave = 4*t - time*1.28;
+      const angle = 2*t - 0.38 + 0.16*sin(time*0.48) + 0.04*sin(wave);
+      const twist = 3*t + 0.45 + 0.88*sin(2*t - time*0.91);
+      const radius = 0.71 + 0.30*cos(3*t) + 0.065*cos(wave);
+      const elevation = 0.46*sin(3*t) + 0.105*sin(wave);
+      const ux = cos(angle), uy = sin(angle);
+      const radial = cos(twist), axial = sin(twist);
+      for (const { w, arch, color, noise, dust, rim } of points) {
+        const r = radius + w*radial;
+        const px = r*ux - 0.05;
+        const py = r*uy - 0.10;
+        const pz = elevation + w*axial + arch;
         const depth = (pz*ca + py*sa)*cb - px*sb;
         const perspective = 1 / (1 - 0.14*depth);
         const dx3 = sx * (px*cb + (pz*ca + py*sa)*sb) * perspective;
@@ -67,9 +76,11 @@
         let light = 0;
         if (pointer) {
           const dx = X-pointer.x, dy = Y-pointer.y;
-          light = Math.max(0, 1 - (dx*dx + dy*dy)/6400);
-          X += dx*light*light;
-          Y += dy*light*light;
+          const distance = Math.hypot(dx, dy);
+          light = Math.max(0, 1 - distance/155);
+          const ripple = light*light*(0.85 + 0.45*cos(distance*0.09 - time*4));
+          X += dx*ripple;
+          Y += dy*ripple;
         }
         ctx.fillStyle = rim ? '#ffefe5' : color;
         const alpha = (dust ? 0.16 : 0.50) + depth*0.42 + light*0.65 + glow*0.32 + 0.08*noise;
@@ -105,17 +116,17 @@
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId);
     drag = e;
-    pointer = null;
+    pointer = { x: e.offsetX, y: e.offsetY };
+    draw();
   });
   canvas.addEventListener('pointermove', e => {
     if (drag) {
       yaw += (e.clientX - drag.clientX)*5/width;
       pitch -= (e.clientY - drag.clientY)*4/height;
       drag = e;
-    } else {
-      pointer = { x: e.offsetX, y: e.offsetY };
     }
-    draw();
+    pointer = { x: e.offsetX, y: e.offsetY };
+    if (reduced.matches) draw();
   });
   canvas.addEventListener('lostpointercapture', () => { drag = null; });
   canvas.addEventListener('pointerleave', () => { pointer = null; draw(); });
