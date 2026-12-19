@@ -4,8 +4,20 @@ description: "Dheeraj Baiju is a researcher working on multimodal models, vision
 ---
 
 <main id="about">
-  <canvas class="research-network" aria-hidden="true" hidden></canvas>
-  <script defer src="{{ site.baseurl }}/research-network.js"></script>
+  <div class="cloud" hidden>
+    <canvas tabindex="0" role="img" aria-label="3D point cloud. Drag or use arrow keys to rotate."></canvas>
+    <div class="cloud-controls" role="group" aria-label="Point cloud controls">
+      <button aria-pressed="true">Infinity</button>
+      <button aria-pressed="false">Knot</button>
+      <button aria-pressed="false">Orbit</button>
+      <button class="cloud-motion" aria-label="Pause animation">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h3v10H3zM8 2h3v10H8z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <script defer src="{{ site.baseurl }}/point-cloud.js"></script>
 
   <section class="intro" aria-labelledby="page-title">
     <div class="intro__copy">
