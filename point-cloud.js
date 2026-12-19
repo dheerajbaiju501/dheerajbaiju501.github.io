@@ -4,13 +4,12 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const buttons = cloud.querySelectorAll('[aria-pressed]');
-  const motion = cloud.querySelector('.cloud-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI } = Math;
   const tau = 2 * PI;
   let width, height, samples, form = 0;
   let pitch = 0, yaw = 0, time = 0, last = 0, frame;
-  let drag, pointer, visible = false, playing = !reduced.matches;
+  let drag, pointer, visible = false;
   cloud.hidden = false;
 
   // Each curve is the spine of a tube. The third coordinate separates
@@ -30,7 +29,7 @@
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.globalCompositeOperation = 'lighter';
-    const count = Math.round(width * 0.36);
+    const count = Math.round(Math.max(width, height) * 0.32);
     const curve = curves[form];
     samples = Array.from({ length: count }, (_, i) => {
       const t = tau * i / count;
@@ -47,10 +46,11 @@
     const a = pitch + 0.17*sin(time*0.49);
     const b = yaw + 0.12*sin(time*0.34);
     const ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
-    const sx = width * 0.36;
-    const sy = height * (form === 1 ? 0.37 : 0.48);
+    const vertical = height > width * 1.25;
+    const sx = (vertical ? height : width) * 0.36;
+    const sy = (vertical ? width : height) * (form === 1 ? 0.37 : 0.48);
     const rows = width < 550 ? 34 : 52;
-    const size = width < 550 ? 0.78 : 1;
+    const size = Math.min(1.55, Math.max(width, height) / 890 + 0.16);
 
     for (const { t, x, y, z, u, v } of samples) {
       const wave = sin(3*t - time*0.8);
@@ -67,8 +67,10 @@
         const pz = z + r*sin(theta);
         const depth = (pz*ca + py*sa)*cb - px*sb;
         const perspective = 1 / (1 - 0.14*depth);
-        let X = width/2 + sx * (px*cb + (pz*ca + py*sa)*sb) * perspective;
-        let Y = height/2 + sy * (py*ca - pz*sa) * perspective;
+        const dx3 = sx * (px*cb + (pz*ca + py*sa)*sb) * perspective;
+        const dy3 = sy * (py*ca - pz*sa) * perspective;
+        let X = width/2 + (vertical ? -dy3 : dx3);
+        let Y = height/2 + (vertical ? dx3 : dy3);
         let light = 0;
         if (pointer) {
           const dx = X-pointer.x, dy = Y-pointer.y;
@@ -98,9 +100,7 @@
 
   function sync() {
     cancelAnimationFrame(frame);
-    if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
-    motion.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
-    motion.querySelector('path').setAttribute('d', playing ? 'M3 2h3v10H3zM8 2h3v10H8z' : 'M3 1L13 7L3 13Z');
+    if (!reduced.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
   buttons.forEach((button, i) => button.addEventListener('click', () => {
@@ -109,8 +109,7 @@
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     build();
   }));
-  motion.addEventListener('click', () => { playing = !playing; sync(); });
-  reduced.addEventListener('change', () => { playing = !reduced.matches; sync(); });
+  reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

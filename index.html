@@ -3,23 +3,23 @@ layout: default
 description: "Dheeraj Baiju is a researcher working on multimodal models, vision-language evaluation, generative models, and reliable AI."
 ---
 
-<main id="about">
+<main>
   <div class="cloud" hidden>
     <canvas tabindex="0" role="img" aria-label="3D point cloud. Drag or use arrow keys to rotate."></canvas>
     <div class="cloud-controls" role="group" aria-label="Point cloud controls">
       <button aria-pressed="true">Infinity</button>
       <button aria-pressed="false">Knot</button>
       <button aria-pressed="false">Orbit</button>
-      <button class="cloud-motion" aria-label="Pause animation">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-          <path d="M3 2h3v10H3zM8 2h3v10H8z"/>
-        </svg>
-      </button>
     </div>
+    <a class="cloud-scroll" href="#about" aria-label="Scroll to biography">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 3v17m-7-7 7 7 7-7"/>
+      </svg>
+    </a>
   </div>
-  <script defer src="{{ site.baseurl }}/point-cloud.js"></script>
+  <script defer src="{{ site.baseurl }}/point-cloud.js?v=2"></script>
 
-  <section class="intro" aria-labelledby="page-title">
+  <section id="about" class="intro" aria-labelledby="page-title">
     <div class="intro__copy">
       <h1 id="page-title">Dheeraj Baiju</h1>
 
