@@ -3,83 +3,93 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const light = canvas.dataset.theme === 'light';
-  const photo = document.querySelector('.intro__photo');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const { sin, cos, exp, abs, PI } = Math;
-  const colors = Array.from({ length: 29 }, (_, i) =>
-    `hsl(${196 + 2.7*i}, ${light ? '70%, 40%' : '90%, 77%'})`);
-  let width, height, cx, cy, radius, pointer, frame, last = 0, time = 0;
+  const { sin, cos, exp, PI } = Math;
+  const cyan = light ? '#00799e' : '#67dfff';
+  const violet = light ? '#6735c9' : '#c292ff';
+  const aligned = light ? '#24337e' : '#f5f6ff';
+  let width, height, mask, pointer, frame, last = 0, time = 2;
 
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const rect = photo?.getBoundingClientRect();
-    radius = rect ? rect.width/2 : 125;
-    cx = rect ? rect.left + radius : width*0.72;
-    cy = rect ? rect.top + scrollY + radius : 240;
     const scale = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(width*scale);
     canvas.height = Math.round(height*scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    // Soften the waves under the reading column on every page.
+    const margin = Math.min(0.43, Math.max(0.025, (width-980)/(2*width)));
+    mask = ctx.createLinearGradient(0, 0, width, 0);
+    mask.addColorStop(0, '#0002');
+    mask.addColorStop(Math.max(0.001, margin-0.06), '#0003');
+    mask.addColorStop(margin+0.065, '#000b');
+    mask.addColorStop(0.935-margin, '#000b');
+    mask.addColorStop(Math.min(0.999, 1.06-margin), '#0003');
+    mask.addColorStop(1, '#0002');
     draw();
   }
 
-  // Each band follows the document, but only visible bands are painted.
+  function dot(x, y, radius, color, opacity) {
+    ctx.fillStyle = color;
+    ctx.globalAlpha = opacity;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2*PI);
+    ctx.fill();
+  }
+
   function draw() {
-    const top = scrollY;
     ctx.clearRect(0, 0, width, height);
-    const gap = width < 700 ? 405 : 460;
-    const first = Math.max(0, Math.ceil((top - cy - 300)/gap));
-    const lastBand = Math.floor((top + height - cy + 300)/gap);
-    for (let band = first; band <= lastBand; band++) {
-      const y = cy + band*gap - top;
-      const portrait = band === 0 && photo;
-      const x = portrait ? cx : width*(band%2 ? 0.15 : 0.85);
-      if (!light) {
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, 2.65*radius);
-        glow.addColorStop(0, portrait ? '#4364c952' : '#4364c924');
-        glow.addColorStop(1, 'transparent');
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, width, height);
-      }
-      for (let row = -14; row <= 14; row++) {
-        ctx.fillStyle = colors[row+14];
-        for (let col = 0; col <= width+8; col += 8) {
-          const a = col + 4*sin(time + col*0.01 + row*0.4);
-          const z = (a-x)/radius;
-          const wave = sin(z*1.55 + time*0.74 + row*0.072 + band)*radius*0.48;
-          let b = y + wave + sin(row*0.19 - z*2 + time*0.4)*22 + row*9;
-          if (portrait) {
-            const push = exp(-z*z*0.65);
-            b += push*(Math.sign(row+0.5)*(radius+28-abs(row)*6) - wave);
+    ctx.save();
+    ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+    const scale = Math.min(1, Math.max(0.72, width/1050));
+    const offset = scrollY*0.52;
+    const step = 328*scale;
+    const dx = width < 600 ? 7 : 8;
+    const first = Math.floor(offset/step)-1;
+    const end = Math.ceil((offset+height)/step);
+    for (let band = first; band <= end; band++) {
+      const base = (band+0.56)*step-offset;
+      const phase = band*2.27;
+      for (let col = -dx; col < width+dx*2; col += dx) {
+        const z = col/(158*scale)+phase;
+        const mid = base+scale*(78*sin(z+time*0.39)+32*cos(0.63*z-time*0.5+phase));
+        const fold = 0.66+0.37*cos(z*1.41-time*0.42);
+        for (let row = -11; row <= 11; row++) {
+          const x = col+3*sin(z+row*0.16+time*0.55);
+          const y = mid+scale*(row*8*fold+22*sin(z*1.7+time*0.65+row*0.18));
+          if (y < -48 || y > height+48) continue;
+
+          // Paired points move toward a shared position near the pointer.
+          const focus = pointer ? exp(-((x-pointer.x)**2+(y-pointer.y)**2)/13500) : 0;
+          const split = (1-focus)*(0.5+0.5*cos(z*1.9-time*0.91+row*0.045));
+          const shift = split*(30+15*sin(row*0.12+z))*scale;
+          const bright = 0.5+0.5*cos(time*0.82-z*1.42+row*0.22);
+          if (col%(dx*8) === 0 && row%6 === 0) {
+            ctx.strokeStyle = aligned;
+            ctx.globalAlpha = 0.13;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x-9*split, y-shift);
+            ctx.lineTo(x+9*split, y+shift);
+            ctx.stroke();
           }
-          if (b < -30 || b > height+30) continue;
-          let focus = 0;
-          if (pointer) {
-            const d2 = (a-pointer.x)**2 + (b-pointer.y)**2;
-            if (d2 < 90000) {
-              focus = exp(-d2/12800);
-              b += focus*27*sin(time*3 + Math.sqrt(d2)*0.055);
-            }
+          if (shift < 1.9) {
+            dot(x, y, 1.02+focus*0.7, aligned, 0.4+0.35*bright);
+          } else {
+            const radius = 0.78+0.6*bright;
+            const opacity = 0.26+0.43*bright;
+            dot(x-9*split, y-shift, radius, cyan, opacity);
+            dot(x+9*split, y+shift, radius, violet, opacity);
           }
-          // Leave the text quiet and brighten the margins and portrait.
-          const margin = Math.min(a, width-a);
-          const edge = Math.max(0, Math.min(1, (abs(a-width/2)-414)/110));
-          const narrowEdge = Math.max(0, 1-margin/60);
-          let strength = 0.2 + 0.64*edge + 0.15*narrowEdge;
-          if (portrait) {
-            const fade = width <= 700 ? (cy+radius+72-top-b)/77 : (a-cx+radius+88)/96;
-            strength = Math.max(strength, Math.min(1, fade));
-          }
-          const lum = 0.5 + 0.5*cos(z*1.8 + row*0.23 + time);
-          ctx.globalAlpha = (light ? 0.62 : 1) * (strength*(0.22 + 0.45*lum) + 0.29*focus);
-          ctx.beginPath();
-          ctx.arc(a, b, 0.72 + lum*0.68 + focus, 0, PI*2);
-          ctx.fill();
         }
       }
     }
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
   }
 
   function tick(now) {
@@ -111,7 +121,6 @@
   reduced.addEventListener('change', sync);
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  if (photo) observer.observe(photo.closest(".intro"));
   resize();
   sync();
 })();
