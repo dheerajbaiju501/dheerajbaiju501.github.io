@@ -1,0 +1,16 @@
+body {
+  isolation: isolate;
+}
+
+.site-waves {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.site-waves[data-theme="light"] ~ .footer {
+  background-color: rgba(250, 250, 250, 0.85);
+}
