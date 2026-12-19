@@ -21,7 +21,6 @@ html {
 }
 
 body {
-  overflow-x: clip;
   margin: 0;
   color: var(--text);
   background: var(--paper);
@@ -71,26 +70,7 @@ img {
   margin-inline: auto;
 }
 
-.intro__flow {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 100%;
-  background:
-    radial-gradient(circle at var(--photo-x) var(--photo-y), rgba(124, 107, 243, 0.19), transparent 330px),
-    linear-gradient(#999bff06 1px, transparent 1px),
-    linear-gradient(90deg, #999bff06 1px, transparent 1px);
-  background-size: auto, 38px 38px, 38px 38px;
-  mask-image: linear-gradient(black 75%, transparent);
-}
-
 .intro {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
   gap: 58px;
@@ -225,7 +205,7 @@ h2 {
   align-items: start;
   margin: 20px 0;
   padding: 28px;
-  background: var(--surface);
+  background: rgba(22, 24, 35, 0.83);
   border: 1px solid var(--line);
   border-radius: 10px;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
