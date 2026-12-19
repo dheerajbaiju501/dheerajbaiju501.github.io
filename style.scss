@@ -21,6 +21,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   margin: 0;
   color: var(--text);
   background: var(--paper);
@@ -70,49 +71,26 @@ img {
   margin-inline: auto;
 }
 
-.cloud:not([hidden]) {
-  position: relative;
+.intro__flow {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
   left: 50%;
+  top: 0;
   transform: translateX(-50%);
-  width: min(96vw, 1480px);
-  height: 100vh;
-  height: 100svh;
-  min-height: 280px;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  padding: 2vh 0;
-  gap: 1vh;
-}
-
-.cloud canvas {
-  display: block;
-  width: 100%;
+  width: 100vw;
   height: 100%;
-  cursor: grab;
-  touch-action: pan-y pinch-zoom;
-}
-
-.cloud canvas:active { cursor: grabbing; }
-
-.cloud :focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
-}
-
-.cloud-scroll {
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: 48px;
-  height: 48px;
-  color: var(--muted);
-}
-
-.cloud:not([hidden]) ~ .intro {
-  padding-top: 32px;
+  background:
+    radial-gradient(ellipse at 80% 36%, rgba(110, 93, 237, 0.12), transparent 48%),
+    linear-gradient(#999bff09 1px, transparent 1px),
+    linear-gradient(90deg, #999bff09 1px, transparent 1px);
+  background-size: auto, 38px 38px, 38px 38px;
+  mask-image: linear-gradient(black 75%, transparent);
 }
 
 .intro {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
   gap: 58px;
