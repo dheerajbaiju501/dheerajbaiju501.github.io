@@ -11,14 +11,7 @@
   let drag, pointer, visible = false;
   cloud.hidden = false;
 
-  // Each curve is the spine of a tube. The third coordinate separates
-  // overlapping strands at the crossings.
-  const curves = [
-    t => [sin(t), 0.55 * sin(2*t), 0.48 * cos(t)],
-    t => [(sin(t) + 2*sin(2*t))/3, (cos(t) - 2*cos(2*t))/3, -0.42*sin(3*t)],
-    t => [0.92*sin(t), -0.64*cos(t), 0.38*cos(3*t)]
-  ];
-  const palette = ['#77dfff', '#89b9ff', '#9f99ff', '#c395ff', '#efa6dc', '#ffd6be'];
+  const palette = ['#72dfff', '#80c7ff', '#969eff', '#b098ff', '#d9aeff', '#ffb6cf', '#ffdfb8'];
 
   function build() {
     width = canvas.clientWidth;
@@ -28,59 +21,43 @@
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.globalCompositeOperation = 'lighter';
-    const count = Math.round(Math.max(width, height) * 0.32);
-    // Match each particle to the same position along all three curves.
+    const count = Math.round(Math.max(width, height) * 0.47);
+    const rows = width < 550 ? 34 : 56;
+
+    // A broad ribbon winds twice around the center and passes over itself
+    // three times. Sample its geometry once so only the light travels.
     samples = Array.from({ length: count }, (_, i) => {
       const t = tau * i / count;
-      const shapes = curves.map(curve => {
-        const [x, y, z] = curve(t);
-        const [nx, ny] = curve(t + 0.001);
-        const angle = Math.atan2(ny-y, nx-x);
-        return { x, y, z, u: -sin(angle), v: cos(angle) };
+      const angle = 2*t - 0.38;
+      const twist = 3*t + 0.45;
+      const points = Array.from({ length: rows }, (_, j) => {
+        const across = 2*j/(rows-1) - 1;
+        const noise = sin(137*t + 93*j);
+        const dust = j % 9 === 4;
+        const w = across*0.205 + (dust ? 0.095*noise : 0);
+        const radius = 0.71 + 0.30*cos(3*t) + w*cos(twist);
+        const x = radius*cos(angle) - 0.05;
+        const y = radius*sin(angle) - 0.10;
+        const z = 0.46*sin(3*t) + w*sin(twist) + 0.06*(1-across*across);
+        const color = Math.round(3 + 2.3*sin(2*t + 0.8) + 0.65*across);
+        return { x, y, z, color: palette[color], noise, dust, rim: j === 0 || j === rows-1 };
       });
-      return { t, shapes };
+      return { t, points };
     });
     draw();
   }
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    // Hold each shape for four seconds, then ease into the next over three.
-    const phase = time % (7 * curves.length);
-    const from = Math.floor(phase / 7);
-    const to = (from + 1) % curves.length;
-    const progress = Math.max(0, (phase % 7 - 4) / 3);
-    const blend = (1 - cos(PI * progress)) / 2;
-    const mix = (a, b) => a + (b - a) * blend;
-    const knot = mix(Number(from === 1), Number(to === 1));
-    const a = pitch + 0.17*sin(time*0.49);
-    const b = yaw + 0.12*sin(time*0.34);
-    const ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
+    const ca = cos(pitch), sa = sin(pitch), cb = cos(yaw), sb = sin(yaw);
     const vertical = height > width * 1.25;
-    const sx = (vertical ? height : width) * 0.36;
-    const sy = (vertical ? width : height) * (0.48 - 0.11*knot);
-    const rows = width < 550 ? 34 : 52;
-    const size = Math.min(1.55, Math.max(width, height) / 890 + 0.16);
+    const sx = (vertical ? height : width) * 0.39;
+    const sy = (vertical ? width : height) * 0.39;
+    const size = Math.min(1.5, Math.max(width, height) / 930 + 0.18);
 
-    for (const { t, shapes } of samples) {
-      const start = shapes[from], end = shapes[to];
-      const x = mix(start.x, end.x);
-      const y = mix(start.y, end.y) + 0.13*knot;
-      const z = mix(start.z, end.z);
-      const u = mix(start.u, end.u);
-      const v = mix(start.v, end.v);
-      const wave = sin(3*t - time*0.8);
-      const radius = 0.19 - 0.05*knot + 0.045*wave;
-      for (let j = 0; j < rows; j++) {
-        // Twist a regular lattice around the curve, with sparse outer particles.
-        const theta = tau*j/rows + 2*t + time*0.36;
-        const dust = j % 5 === 0;
-        const noise = sin(137*t + 93*j);
-        const r = radius * (dust ? 1.2 + 0.62*noise : 1 + 0.12*cos(3*theta + 4*t));
-        const offset = r*cos(theta);
-        const px = x + u*offset;
-        const py = y + v*offset;
-        const pz = z + r*sin(theta);
+    for (const { t, points } of samples) {
+      const glow = (0.5 + 0.5*cos(2*t - time*0.85)) ** 9;
+      for (const { x: px, y: py, z: pz, color, noise, dust, rim } of points) {
         const depth = (pz*ca + py*sa)*cb - px*sb;
         const perspective = 1 / (1 - 0.14*depth);
         const dx3 = sx * (px*cb + (pz*ca + py*sa)*sb) * perspective;
@@ -94,12 +71,11 @@
           X += dx*light*light;
           Y += dy*light*light;
         }
-        const color = 2.5 + 1.8*sin(t + 0.55) + 0.65*cos(theta);
-        ctx.fillStyle = palette[Math.round(color)];
-        const alpha = (dust ? 0.24 : 0.58) + depth*0.31 + light*0.6 + 0.07*noise;
+        ctx.fillStyle = rim ? '#ffefe5' : color;
+        const alpha = (dust ? 0.16 : 0.50) + depth*0.42 + light*0.65 + glow*0.32 + 0.08*noise;
         const edge = Math.min(X, width-X, Y, height-Y);
         ctx.globalAlpha = Math.max(0, Math.min(1, alpha, edge/14));
-        const d = size * (1.55 + depth*0.75 + light + 0.36*noise);
+        const d = size * (1.34 + depth*0.65 + light + 0.25*noise + (rim ? 0.45 : 0));
         ctx.fillRect(X, Y, d, d);
       }
     }
