@@ -15,11 +15,13 @@
     cx = portrait.left - rect.left + portrait.width / 2;
     cy = portrait.top - rect.top + portrait.height / 2;
     radius = portrait.width / 2;
+    canvas.style.setProperty('--photo-x', cx + 'px');
+    canvas.style.setProperty('--photo-y', cy + 'px');
     const scale = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    particles = Array.from({ length: Math.ceil(width * height / 3300) }, () => ({
+    particles = Array.from({ length: Math.ceil(width * height / 4600) }, () => ({
       start: Math.random() * (width + 100),
       lane: Math.random() * height,
       speed: 12 + Math.random() * 26,
@@ -43,24 +45,49 @@
     return [x, y];
   }
 
+  // Fine contours use the same flow field as the brighter moving points.
+  function drawContours() {
+    const reach = radius * 2.7;
+    const fade = ctx.createLinearGradient(cx - reach, 0, cx + reach, 0);
+    fade.addColorStop(0, 'transparent');
+    fade.addColorStop(0.31, '#a598ff');
+    fade.addColorStop(0.68, '#88caff');
+    fade.addColorStop(1, 'transparent');
+    ctx.strokeStyle = fade;
+    for (const side of [-1, 1]) {
+      for (let n = 0; n < 12; n++) {
+        const lane = cy + side * (14 + n * 13 + 7 * Math.sin(time * 0.46 + n * 0.3));
+        ctx.globalAlpha = 0.17 - n * 0.011;
+        ctx.beginPath();
+        for (let x = cx - reach; x <= cx + reach; x += 5) {
+          ctx.lineTo(...position(x, lane));
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
   function draw() {
     ctx.clearRect(0, 0, width, height);
     ctx.lineWidth = 1;
+    drawContours();
     for (const { start, speed, lane, color } of particles) {
       const x = (start + time * speed) % (width + 100) - 25;
       const [px, py] = position(x, lane);
-      const nearPhoto = Math.hypot(px - cx, py - cy) < radius + 125;
+      const proximity = Math.max(0, 1 - (Math.hypot(px-cx, py-cy) - radius) / 155);
+      const margin = Math.max(0, Math.min(1, (Math.abs(px-width/2) - 465) / 60));
+      const top = Math.max(0, 1 - py / 95);
       const focus = pointer ? Math.max(0, 1 - Math.hypot(px-pointer.x, py-pointer.y)/150) : 0;
-      const opacity = (nearPhoto || py < 75 || px < (width-980)/2 ? 0.62 : 0.22) + focus*0.25;
+      const opacity = Math.min(1, 0.13 + 0.65*Math.max(proximity, margin, top) + focus*0.28);
       ctx.strokeStyle = ctx.fillStyle = color;
       ctx.globalAlpha = opacity;
       ctx.beginPath();
-      ctx.arc(px, py, 1.15 + focus, 0, Math.PI * 2);
+      ctx.arc(px, py, 1.1 + focus + 0.5*proximity, 0, Math.PI * 2);
       ctx.fill();
       let previous = [px, py];
-      for (let i = 1; i <= 6; i++) {
-        const next = position(x - i * speed / 9, lane);
-        ctx.globalAlpha = opacity * (7-i) / 12;
+      for (let i = 1; i <= 10; i++) {
+        const next = position(x - i * speed / 7, lane);
+        ctx.globalAlpha = opacity * (11-i) / 20;
         ctx.beginPath();
         ctx.moveTo(...previous);
         ctx.lineTo(...next);
