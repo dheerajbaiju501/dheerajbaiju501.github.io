@@ -70,6 +70,18 @@ img {
   margin-inline: auto;
 }
 
+.research-network:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 22vw, 230px);
+  margin-top: clamp(18px, 3vw, 36px);
+  touch-action: pan-y pinch-zoom;
+}
+
+.research-network:not([hidden]) ~ .intro {
+  padding-top: 20px;
+}
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
