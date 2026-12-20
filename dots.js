@@ -4,7 +4,7 @@
   if (!ctx) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const light = canvas.dataset.theme === 'light';
+
   let width, height, dots, frame, elapsed = 0, last = 0;
 
   function resize() {
@@ -14,7 +14,7 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.fillStyle = light ? '#434870' : '#b5b9ec';
+
 
     // One dot per loose grid cell keeps the spacing even without visible rows.
     dots = [];
@@ -35,7 +35,9 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    ctx.globalAlpha = light ? 0.19 : 0.34;
+    const light = (canvas.dataset.theme || document.documentElement.dataset.theme) === 'light';
+    ctx.fillStyle = light ? '#434870' : '#b5b9ec';
+    ctx.globalAlpha = light ? .13 : .22;
     for (const dot of dots) {
       // Drift up and right, wrapping just outside the visible edges.
       const travel = elapsed * dot.speed;
@@ -67,6 +69,7 @@
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('palette', draw);
   resize();
   sync();
 })();
