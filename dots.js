@@ -24,6 +24,7 @@
         dots.push({
           x: x + gap * (0.12 + Math.random() * 0.76),
           y: y + gap * (0.12 + Math.random() * 0.76),
+          speed: 16 + Math.random() * 14,
           phase: Math.random() * 2 * Math.PI,
           size: 0.8 + Math.random() * 0.55
         });
@@ -36,12 +37,15 @@
     ctx.clearRect(0, 0, width, height);
     const force = reduced.matches ? 0 : 0.35;
     for (const dot of dots) {
-      const x = dot.x + 9 * Math.sin(elapsed * 0.38 + dot.phase);
-      const y = dot.y + 7 * Math.cos(elapsed * 0.31 + dot.phase);
+      // Drift up and right, wrapping just outside the visible edges.
+      const travel = elapsed * dot.speed;
+      const sway = 14 * Math.sin(elapsed * 0.45 + dot.phase);
+      const x = (dot.x + travel * 0.65 + sway + 16) % (width + 32) - 16;
+      const y = height + 16 - (dot.y + travel + 16) % (height + 32);
       const dx = pointer ? x - pointer.x : 0;
       const dy = pointer ? y - pointer.y : 0;
       const focus = pointer ? Math.max(0, 1 - (dx*dx + dy*dy) / 22500) ** 2 : 0;
-      ctx.globalAlpha = (light ? 0.16 : 0.27) + 0.45 * focus;
+      ctx.globalAlpha = (light ? 0.19 : 0.34) + 0.45 * focus;
       ctx.beginPath();
       ctx.arc(x + dx * focus * force, y + dy * focus * force, dot.size + focus, 0, Math.PI * 2);
       ctx.fill();
@@ -49,7 +53,7 @@
   }
 
   function tick(now) {
-    if (now - last >= 40) {
+    if (now - last >= 16) {
       elapsed += Math.min(80, now - last) / 1000;
       last = now;
       draw();
