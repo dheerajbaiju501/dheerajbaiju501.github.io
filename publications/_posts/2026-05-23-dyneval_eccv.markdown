@@ -7,6 +7,18 @@ venue: "ECCV"
 arxiv: "https://arxiv.org/pdf/2607.11199"
 project: "https://vcl-iisc.github.io/dyneval/"
 code: "https://github.com/vcl-iisc/dyneval_code"
+key: dyneval
+feature: DynEval
+topic: Image generation evaluation
+takeaway: DynEval checks both image quality and how closely a generated image follows a real user prompt.
+bib: |
+  @inproceedings{marjit2026dyneval,
+    title = {{DynEval: Holistic Evaluations of T2I Generative Models in the Wild}},
+    author = {Shyam Marjit and Dheeraj Baiju and Anuj Shikarkhane and Akhil Sakthieswaran and Sayak Paul and Anirban Chakraborty},
+    booktitle = {ECCV},
+    year = {2026},
+    url = {https://arxiv.org/pdf/2607.11199}
+  }
 ---
 Recent advances in text-to-image (T2I) generation have led to models capable of producing highly realistic images. Yet, reliably evaluating their outputs remains challenging, especially at scale. Existing automatic evaluators, often relying on a static prompt set, struggle to capture subtle failure modes such as partial prompt misalignment, compositional errors or visually plausible but semantically incorrect generations. In this work, we introduce DynEval, a Dynamic Evaluation framework designed to jointly assess text-to-image alignment and image quality of T2I models. To support scalable training beyond limited human-annotated data, we construct two large datasets. First, we build GenDB,
 a collection of 500K prompt-image pairs generated from human-written prompts drawn from DiffusionDB using a tiered prompt-model generation strategy. Second, building upon GenDB, we construct DynEvalInstruct, a 250K instruction dataset comprising prompt-image-response triplets distilled from a structured evaluation pipeline that decomposes

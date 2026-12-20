@@ -6,6 +6,18 @@ authors: "Stuti Pathak*, Prashant Kumar*, <strong>Dheeraj Baiju</strong>, Nichol
 venue: "ICCV"
 arxiv: "https://arxiv.org/pdf/2411.17580"
 code: "https://github.com/stutipathak5/Point-Cloud-Completion"
+key: realpc
+feature: RealPC
+topic: 3D point cloud completion
+takeaway: RealPC reveals how much geometric detail standard completion benchmarks miss in real industrial scans.
+bib: |
+  @inproceedings{pathak2025realpc,
+    title = {{Revisiting Point Cloud Completion: Are We Ready For The Real-World?}},
+    author = {Stuti Pathak and Prashant Kumar and Dheeraj Baiju and Nicholus Mboga and Gunther Steenackers and Rudi Penne},
+    booktitle = {ICCV},
+    year = {2025},
+    url = {https://arxiv.org/pdf/2411.17580}
+  }
 ---
 Point clouds acquired in constrained, challenging, uncontrolled, and multi-sensor real-world settings are noisy,
 incomplete, and non-uniformly sparse. This presents acute

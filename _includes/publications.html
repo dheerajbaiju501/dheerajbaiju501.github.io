@@ -1,52 +1,31 @@
-{% assign publication_posts = site.categories.publications %}
-{% if publication_posts.size > 0 %}
-<section class="research" id="publications" aria-labelledby="publications-title">
-  <div class="section-title">
-    <h2 id="publications-title">Publications</h2>
-    <span>* equal contribution</span>
+<section id="publications">
+  <div class="heading">
+    <h2>Publications</h2>
+    <small>* Equal contribution</small>
   </div>
-
-  <div class="publication-list">
-    {% for post in publication_posts %}
-    <article class="publication">
-      <div class="publication__media">
-        <img class="publication__image{% if post.image_onhover %} publication__image--primary{% endif %}" src="{{ site.baseurl }}/tn{{ post.image }}" alt="Figure from {{ post.title }}" loading="lazy">
-        {% if post.image_onhover %}
-        <img class="publication__image publication__image--secondary" src="{{ site.baseurl }}/tn{{ post.image_onhover }}" alt="Alternative figure from {{ post.title }}" loading="lazy">
-        {% endif %}
-      </div>
-
-      <div class="publication__content">
-        <h3>{{ post.title }}</h3>
-        <div class="publication__authors">{{ post.authors }}</div>
-        <p class="publication__venue">{{ post.venue }}, {{ post.date | date: "%Y" }}</p>
-
-        <button class="publication__abstract-toggle" type="button" aria-expanded="false">abstract</button>
-
-        <div class="publication__links" aria-label="Links for {{ post.title }}">
-          {% if post.arxiv %}<a href="{{ post.arxiv }}">paper</a>{% endif %}
-          {% if post.page_url %}<a href="{{ post.page_url }}">paper</a>{% endif %}
-          {% if post.project %}<a href="{{ post.project }}">project page</a>{% endif %}
-          {% if post.xplore %}<a href="{{ post.xplore }}">paper</a>{% endif %}
-          {% if post.video %}<a href="{{ post.video }}">video</a>{% endif %}
-          {% if post.code %}<a href="{{ post.code }}">code</a>{% endif %}
-          {% if post.dataset %}<a href="{{ post.dataset }}">dataset</a>{% endif %}
-          {% if post.demo %}<a href="{{ post.demo }}">demo</a>{% endif %}
-          {% if post.poster %}<a href="{{ post.poster }}">poster</a>{% endif %}
-          {% if post.slides %}<a href="{{ post.slides }}">slides</a>{% endif %}
-          {% if post.bib %}
-          <details class="publication__bib">
-            <summary>BibTeX</summary>
-            <pre>{{ post.bib }}</pre>
-          </details>
-          {% endif %}
+  {% for post in site.categories.publications %}
+    {% assign paper = post.arxiv | default: post.page_url | default: post.xplore %}
+    <article id="{{ post.key | default: post.slug }}">
+      <button class="figure" aria-label="Enlarge figure for {{ post.title | escape }}">
+        <img src="{{ site.baseurl }}/tn{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
+      </button>
+      <div class="info">
+        <div class="venue">{{ post.venue }} {{ post.date | date: "%Y" }}</div>
+        <h3>{% if paper %}<a href="{{ paper }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</h3>
+        <p class="authors">{{ post.authors }}</p>
+        {% if post.takeaway %}<p class="take">{{ post.takeaway }}</p>{% endif %}
+        <div class="actions">
+          {% if paper %}<a href="{{ paper }}">Paper ↗</a>{% endif %}
+          {% assign resources = "project,code,dataset,demo,video,poster,slides" | split: "," %}
+          {% for resource in resources %}
+            {% if post[resource] %}<a href="{{ post[resource] }}">{{ resource | capitalize }} ↗</a>{% endif %}
+          {% endfor %}
+          <button class="expand" aria-expanded="false">Abstract +</button>
+          {% if post.bib %}<button class="cite">BibTeX</button>{% endif %}
         </div>
-
-        <div class="publication__abstract" hidden>{{ post.excerpt }}</div>
-
+        <div class="abstract" hidden>{{ post.excerpt }}</div>
+        {% if post.bib %}<template>{{ post.bib | escape }}</template>{% endif %}
       </div>
     </article>
-    {% endfor %}
-  </div>
+  {% endfor %}
 </section>
-{% endif %}

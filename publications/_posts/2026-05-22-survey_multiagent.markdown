@@ -6,6 +6,16 @@ authors: "Neel Mokaria*, Rishie Raj*, <strong>Dheeraj Baiju*</strong>, Xiaoqian 
 venue: "TMLR"
 arxiv: "https://arxiv.org/pdf/2608.20379"
 code: "https://github.com/rishieraj/awesome-multimodal-agents"
+key: agents
+takeaway: We examine how multimodal agents use vision, language and sound to perceive, plan and act.
+bib: |
+  @article{mokaria2026survey,
+    title = {{A Survey on Foundations and Frontiers of Multimodal Agentic Frameworks: Techniques and Applications}},
+    author = {Neel Mokaria and Rishie Raj and Dheeraj Baiju and Xiaoqian Shen and Shraman Pramanick and Kevin Qinghong Lin and Arda Senocak and Mike Zheng Shou and Philip Torr and Mohamed Elhoseiny and Yapeng Tian and Ruohan Gao and Salman Khan and Sayan Nag and Sanjoy Chowdhury and Dinesh Manocha},
+    journal = {TMLR},
+    year = {2026},
+    url = {https://arxiv.org/pdf/2608.20379}
+  }
 ---
 Advances in large language models (LLMs) have fueled a wave of research into agency: the
 ability to reason, plan, and act. This effort has produced agentic frameworks that orchestrate perception, memory, and decision-making around powerful LLM backbones. With

@@ -5,6 +5,16 @@ image: /publications/images/tvt1.png
 authors: "Ameya Deshmukh, <strong>Dheeraj Baiju</strong>, Atish Atish, Tejasvi Alladi, F. Richard Yu"
 venue: "TVT"
 xplore: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10966015"
+key: pbft
+takeaway: A two-tier consensus protocol reduces the communication cost of reaching agreement in vehicular networks.
+bib: |
+  @article{deshmukh2025consensus,
+    title = {{An Efficient and Scalable Byzantine Fault Tolerant Consensus for Vehicular Networks}},
+    author = {Ameya Deshmukh and Dheeraj Baiju and Atish Atish and Tejasvi Alladi and F. Richard Yu},
+    journal = {TVT},
+    year = {2025},
+    url = {https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10966015}
+  }
 ---
 Vehicular networks represent a new distributed system paradigm that requires robust fault tolerance to ensure reliable operation. As a burgeoning area of research, the scalability
 and optimization of consensus mechanisms for these networks are

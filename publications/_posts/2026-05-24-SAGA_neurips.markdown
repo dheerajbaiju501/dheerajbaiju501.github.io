@@ -6,6 +6,18 @@ authors: "Shubhang Bhatnagar*, <strong>Dheeraj Baiju*</strong>, Narendra Ahuja."
 venue: "NeurIPS"
 arxiv: "https://arxiv.org/pdf/2606.15134"
 project: "https://shubhangb97.github.io/saga/"
+key: saga
+feature: SAGA
+topic: Visual embeddings
+takeaway: SAGA teaches image encoders which visual attributes distinguish two images, using feedback from a frozen multimodal model.
+bib: |
+  @inproceedings{bhatnagar2026saga,
+    title = {{Beyond Scalar Distances: Semantic Attribute Gradients from Frozen MLLMs for Visual Embeddings}},
+    author = {Shubhang Bhatnagar and Dheeraj Baiju and Narendra Ahuja},
+    booktitle = {NeurIPS},
+    year = {2026},
+    url = {https://arxiv.org/pdf/2606.15134}
+  }
 ---
 Vision encoders for retrieval are typically trained with class-label supervision: each
 training pair reduces to a scalar that uniformly pushes the embedding apart or pulls
