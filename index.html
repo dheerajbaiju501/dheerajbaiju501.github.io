@@ -1,66 +1,87 @@
 ---
 layout: default
-description: "Dheeraj Baiju is a researcher working on multimodal models, vision-language evaluation, generative models, and reliable AI."
 cv: "https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=sharing"
 ---
 <a href="#publications" class="skip">Skip to publications</a>
-<header><div class="bar"><a href="#top" class="brand"><img src="{{ site.baseurl }}/favicon.svg" alt="">Dheeraj Baiju</a>
-<nav><a href="#about">About</a><a href="#research" class="featurelink">Research</a><a href="#news">News</a><a href="#publications">Publications</a><a href="{{ page.cv }}">CV ↗</a></nav>
-<button class="theme" aria-label="Switch color theme" title="Switch color theme"></button></div></header>
-<main>
-<section id="about">
-<img class="portrait" src="{{ site.baseurl }}/images/dheeraj.jpg" alt="Dheeraj Baiju">
-<div class="hero"><h1>Dheeraj Baiju</h1><div class="role">Research Engineer <span>·</span> MBZUAI</div></div>
-<div class="bio">
-<p class="lead">I study how multimodal models learn visual representations and how we can evaluate what they see.</p>
-
-<details><summary>More about me</summary>
-<p class="past">At IISc Bangalore, I worked with <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a> on evaluating text-to-image models. I also collaborated with <a href="https://vision.ai.illinois.edu/">Prof. Narendra Ahuja</a> on fine-grained image retrieval.</p><p>I studied Electrical and Electronics Engineering at <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a>, where I researched topology-aware 3D point cloud completion.</p><p>Outside research, I play football and squash, run long distances, and recently returned to the piano after a long break.</p></details>
-</div><nav class="profiles" aria-label="Professional profiles">
-        <a href="mailto:dheerajbaiju501@gmail.com">Email</a>
-        <a href="{{ page.cv }}">CV</a>
-        <a href="https://scholar.google.com/citations?user=0-TaJ3sAAAAJ&amp;hl=en">Scholar</a>
-        <a href="https://github.com/dheerajbaiju501">GitHub</a>
-        <a href="https://www.linkedin.com/in/dheerajbaiju/">LinkedIn</a>
-        <a href="https://x.com/dheeraj_baiju">X</a>
-      </nav>
-</section>
-
-<section id="research">
-  <h2>Selected research</h2>
-  <div class="features">
-    {% for post in site.categories.publications %}
-      {% if post.feature %}
-        <a class="feature" href="#{{ post.key }}">
-          <canvas data-art="{{ post.key }}" aria-hidden="true"></canvas>
-          <div>
-            <small>{{ post.venue }} {{ post.date | date: "%Y" }}</small>
-            <b>{{ post.feature }}</b>
-            <span>{{ post.topic }}</span>
-            <i aria-hidden="true">↘</i>
-          </div>
-        </a>
-      {% endif %}
-    {% endfor %}
+<header>
+  <div class="bar">
+    <a href="#top" class="brand" aria-label="Dheeraj Baiju, home">
+      <img src="{{ site.baseurl }}/favicon.svg" width="36" height="36" alt="">
+    </a>
+    <nav aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="{{ page.cv }}" class="cv">CV {% include arrow.html %}</a>
+    </nav>
+    <button class="theme" aria-label="Switch to dark mode">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+      </svg>
+    </button>
   </div>
-</section>
-<section id="news">
-  <h2>News</h2>
-  <ul>
-    <li><time datetime="2026-10">Oct 2026</time><span>Joined MBZUAI as a Research Engineer with <a href="https://salman-h-khan.github.io/">Prof. Salman Khan</a> and <a href="https://sites.google.com/view/fahadkhans/home">Prof. Fahad Khan</a>.</span></li>
-    <li><time datetime="2026-09">Sep 2026</time><span>Our paper <a href="https://shubhangb97.github.io/saga/">SAGA</a> was accepted at NeurIPS as a poster.</span></li>
-    <li><time datetime="2026-06">Jun 2026</time><span>Our paper <a href="https://vcl-iisc.github.io/dyneval/">DynEval</a> was accepted at ECCV as a poster.</span></li>
-  </ul>
-  <details>
-    <summary>Earlier updates</summary>
+</header>
+<main>
+  <section id="about" aria-labelledby="name">
+    <div class="identity">
+      <h1 id="name">Dheeraj Baiju<span>.</span></h1>
+      <p class="role">Research Engineer at <strong>MBZUAI</strong></p>
+    </div>
+    <div class="photo">
+      <img src="{{ site.baseurl }}/images/dheeraj.jpg" width="1600" height="1200" alt="Dheeraj Baiju on a cobbled street" fetchpriority="high">
+    </div>
+    <div class="bio">
+      <p>I study how multimodal models learn visual representations and how we can evaluate what they see.</p>
+      <p>Previously, I worked on text-to-image evaluation at <a href="https://iisc.ac.in/">IISc Bangalore</a> and studied electrical and electronics engineering at <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a>.</p>
+      <details>
+        <summary>More about me</summary>
+        <p>At IISc, I worked with <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a>. I also collaborated with <a href="https://vision.ai.illinois.edu/">Prof. Narendra Ahuja</a> on fine-grained image retrieval. At BITS, I researched topology-aware 3D point cloud completion.</p>
+        <p>Outside research, I play football and squash, run long distances, and recently returned to the piano after a long break.</p>
+      </details>
+    </div>
+    {% include profiles.html %}
+  </section>
+
+  <section id="research">
+    <div class="heading">
+      <h2>Selected research</h2>
+      <a href="#publications">All publications {% include arrow.html %}</a>
+    </div>
+    <div class="features">
+      {% for post in site.categories.publications %}
+        {% if post.feature %}
+          <a class="feature" href="#{{ post.key }}">
+            <div class="cover"><img src="{{ site.baseurl }}/images/{{ post.key }}.webp" alt=""></div>
+            <div class="caption">
+              <h3>{{ post.feature }}</h3>
+              <small>{{ post.venue }} {{ post.date | date: "%Y" }}</small>
+            </div>
+            <p>{{ post.topic }}</p>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="news">
+    <h2>News</h2>
     <ul>
-      <li><time datetime="2025-08">Aug 2025</time><span>Started working as a Pre-Doctoral Fellow at IISc Bangalore, under the supervision of <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a>.</span></li>
-      <li><time datetime="2025-07">Jul 2025</time><span>Graduated from <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a> with a major in Electrical and Electronics Engineering.</span></li>
-      <li><time datetime="2025-06">Jun 2025</time><span>Our paper <a href="https://arxiv.org/pdf/2411.17580">Revisiting Point Cloud Completion: Are We Ready For The Real-World?</a> was accepted at ICCV as a poster.</span></li>
+      <li><time datetime="2026-10">Oct 2026</time><span>Joined MBZUAI as a Research Engineer with <a href="https://salman-h-khan.github.io/">Prof. Salman Khan</a> and <a href="https://sites.google.com/view/fahadkhans/home">Prof. Fahad Khan</a>.</span></li>
+      <li><time datetime="2026-09">Sep 2026</time><span>Our paper <a href="https://shubhangb97.github.io/saga/">SAGA</a> was accepted at NeurIPS as a poster.</span></li>
+      <li><time datetime="2026-06">Jun 2026</time><span>Our paper <a href="https://vcl-iisc.github.io/dyneval/">DynEval</a> was accepted at ECCV as a poster.</span></li>
     </ul>
-  </details>
-</section>
-{% include publications.html %}
+    <details>
+      <summary>Earlier updates</summary>
+      <ul>
+        <li><time datetime="2025-08">Aug 2025</time><span>Started working as a Pre-Doctoral Fellow at IISc Bangalore, under the supervision of <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a>.</span></li>
+        <li><time datetime="2025-07">Jul 2025</time><span>Graduated from <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a> with a major in Electrical and Electronics Engineering.</span></li>
+        <li><time datetime="2025-06">Jun 2025</time><span>Our paper <a href="https://arxiv.org/pdf/2411.17580">Revisiting Point Cloud Completion: Are We Ready For The Real-World?</a> was accepted at ICCV as a poster.</span></li>
+      </ul>
+    </details>
+  </section>
+  {% include publications.html %}
 </main>
 {% include footer.html %}
 <dialog>

@@ -7,7 +7,7 @@
     {% assign paper = post.arxiv | default: post.page_url | default: post.xplore %}
     <article id="{{ post.key | default: post.slug }}">
       <button class="figure" aria-label="Enlarge figure for {{ post.title | escape }}">
-        <img src="{{ site.baseurl }}/tn{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
+        <img src="{{ site.baseurl }}/tn{{ post.image }}" data-full="{{ site.baseurl }}{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
       </button>
       <div class="info">
         <div class="venue">{{ post.venue }} {{ post.date | date: "%Y" }}</div>
