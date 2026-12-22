@@ -1,110 +1,160 @@
 <!doctype html>
-<html lang="en" id="top" data-theme="dark">
+<html lang="en" id="top" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Dheeraj Baiju">
-  <meta name="description" content="Dheeraj Baiju is a researcher working on multimodal models, vision-language evaluation, generative models, and reliable AI.">
-  <meta name="theme-color" content="#0b0c13">
+  <meta name="description" content="Dheeraj Baiju is a Research Engineer at MBZUAI working on multimodal learning, generative models, and reliable AI.">
+  <meta property="og:title" content="Dheeraj Baiju">
+  <meta property="og:description" content="Dheeraj Baiju is a Research Engineer at MBZUAI working on multimodal learning, generative models, and reliable AI.">
+  <meta property="og:image" content="https://dheerajbaiju501.github.io/images/dheeraj.jpg">
+  <meta property="og:url" content="https://dheerajbaiju501.github.io/">
+  <meta name="theme-color" content="#faf9f5">
 
   <title>Dheeraj Baiju</title>
 
-  <link rel="stylesheet" href="/style.css?v=1797761282">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1797962026">
   <link rel="canonical" href="https://dheerajbaiju501.github.io/">
   <link rel="icon" href="/favicon.ico?v=7">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7">
-  <link rel="stylesheet" href="/dots.css">
-  <script defer src="/dots.js?v=3"></script>
-  <script defer src="/portfolio.js?v=1797761282"></script>
+  <script defer src="/portfolio.js?v=1797962026"></script>
 </head>
 <body>
-  <canvas class="ambient-dots" aria-hidden="true"></canvas>
   <a href="#publications" class="skip">Skip to publications</a>
-<header><div class="bar"><a href="#top" class="brand"><img src="/favicon.svg" alt="">Dheeraj Baiju</a>
-<nav><a href="#about">About</a><a href="#research" class="featurelink">Research</a><a href="#news">News</a><a href="#publications">Publications</a><a href="https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=sharing">CV ↗</a></nav>
-<button class="theme" aria-label="Switch color theme" title="Switch color theme"></button></div></header>
-<main>
-<section id="about">
-<img class="portrait" src="/images/dheeraj.jpg" alt="Dheeraj Baiju">
-<div class="hero"><h1>Dheeraj Baiju</h1><div class="role">Research Engineer <span>·</span> MBZUAI</div></div>
-<div class="bio">
-<p class="lead">I study how multimodal models learn visual representations and how we can evaluate what they see.</p>
-
-<details><summary>More about me</summary>
-<p class="past">At IISc Bangalore, I worked with <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a> on evaluating text-to-image models. I also collaborated with <a href="https://vision.ai.illinois.edu/">Prof. Narendra Ahuja</a> on fine-grained image retrieval.</p><p>I studied Electrical and Electronics Engineering at <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a>, where I researched topology-aware 3D point cloud completion.</p><p>Outside research, I play football and squash, run long distances, and recently returned to the piano after a long break.</p></details>
-</div><nav class="profiles" aria-label="Professional profiles">
-        <a href="mailto:dheerajbaiju501@gmail.com">Email</a>
-        <a href="https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=sharing">CV</a>
-        <a href="https://scholar.google.com/citations?user=0-TaJ3sAAAAJ&amp;hl=en">Scholar</a>
-        <a href="https://github.com/dheerajbaiju501">GitHub</a>
-        <a href="https://www.linkedin.com/in/dheerajbaiju/">LinkedIn</a>
-        <a href="https://x.com/dheeraj_baiju">X</a>
-      </nav>
-</section>
-
-<section id="research">
-  <h2>Selected research</h2>
-  <div class="features">
-    
-      
-        <a class="feature" href="#saga">
-          <canvas data-art="saga" aria-hidden="true"></canvas>
-          <div>
-            <small>NeurIPS 2026</small>
-            <b>SAGA</b>
-            <span>Visual embeddings</span>
-            <i aria-hidden="true">↘</i>
-          </div>
-        </a>
-      
-    
-      
-        <a class="feature" href="#dyneval">
-          <canvas data-art="dyneval" aria-hidden="true"></canvas>
-          <div>
-            <small>ECCV 2026</small>
-            <b>DynEval</b>
-            <span>Image generation evaluation</span>
-            <i aria-hidden="true">↘</i>
-          </div>
-        </a>
-      
-    
-      
-    
-      
-        <a class="feature" href="#realpc">
-          <canvas data-art="realpc" aria-hidden="true"></canvas>
-          <div>
-            <small>ICCV 2025</small>
-            <b>RealPC</b>
-            <span>3D point cloud completion</span>
-            <i aria-hidden="true">↘</i>
-          </div>
-        </a>
-      
-    
-      
-    
+<header>
+  <div class="bar">
+    <a href="#top" class="brand" aria-label="Dheeraj Baiju, home">
+      <img src="/favicon.svg" width="36" height="36" alt="">
+    </a>
+    <nav aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=sharing" class="cv">CV <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg>
+</a>
+    </nav>
+    <button class="theme" aria-label="Switch to dark mode">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+      </svg>
+    </button>
   </div>
-</section>
-<section id="news">
-  <h2>News</h2>
-  <ul>
-    <li><time datetime="2026-10">Oct 2026</time><span>Joined MBZUAI as a Research Engineer with <a href="https://salman-h-khan.github.io/">Prof. Salman Khan</a> and <a href="https://sites.google.com/view/fahadkhans/home">Prof. Fahad Khan</a>.</span></li>
-    <li><time datetime="2026-09">Sep 2026</time><span>Our paper <a href="https://shubhangb97.github.io/saga/">SAGA</a> was accepted at NeurIPS as a poster.</span></li>
-    <li><time datetime="2026-06">Jun 2026</time><span>Our paper <a href="https://vcl-iisc.github.io/dyneval/">DynEval</a> was accepted at ECCV as a poster.</span></li>
-  </ul>
-  <details>
-    <summary>Earlier updates</summary>
+</header>
+<main>
+  <section id="about" aria-labelledby="name">
+    <div class="identity">
+      <h1 id="name">Dheeraj Baiju<span>.</span></h1>
+      <p class="role">Research Engineer at <strong>MBZUAI</strong></p>
+    </div>
+    <div class="photo">
+      <img src="/images/dheeraj.jpg" width="1600" height="1200" alt="Dheeraj Baiju on a cobbled street" fetchpriority="high">
+    </div>
+    <div class="bio">
+      <p>I study how multimodal models learn visual representations and how we can evaluate what they see.</p>
+      <p>Previously, I worked on text-to-image evaluation at <a href="https://iisc.ac.in/">IISc Bangalore</a> and studied electrical and electronics engineering at <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a>.</p>
+      <details>
+        <summary>More about me</summary>
+        <p>At IISc, I worked with <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a>. I also collaborated with <a href="https://vision.ai.illinois.edu/">Prof. Narendra Ahuja</a> on fine-grained image retrieval. At BITS, I researched topology-aware 3D point cloud completion.</p>
+        <p>Outside research, I play football and squash, run long distances, and recently returned to the piano after a long break.</p>
+      </details>
+    </div>
+    <nav class="profiles" aria-label="Professional profiles">
+  <a href="mailto:dheerajbaiju501@gmail.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+    Email
+  </a>
+  <a href="https://scholar.google.com/citations?user=0-TaJ3sAAAAJ&amp;hl=en">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9 12 1l12 8-12 7.8Z"/><circle cx="12" cy="16.5" r="6.8" stroke="var(--bg)" stroke-width="1.2"/></svg>
+    Scholar
+  </a>
+  <a href="https://github.com/dheerajbaiju501">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.12-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06a4.5 4.5 0 0 1 1.19 3.1c0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.15c0 .3.2.67.79.55A11.5 11.5 0 0 0 12 .75Z"/></svg>
+    GitHub
+  </a>
+  <a href="https://www.linkedin.com/in/dheerajbaiju/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM5 9h3v10H5Zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10.2 9v10h3v-5.3c0-1.5.68-2.2 1.85-2.2 1.3 0 1.75.86 1.75 2.2V19h3v-6c0-2.7-1.4-4.25-3.73-4.25-1.31 0-2.27.58-2.92 1.56V9Z"/></svg>
+    LinkedIn
+  </a>
+  <a href="https://x.com/dheeraj_baiju" aria-label="X (Twitter)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.3l5.1 7 6-7H22l-7.4 8.5L22.8 22h-6.3l-5.7-7.9L4 22H1.4l8.2-9.4ZM5.5 3.8 17.4 20.2h1.9L7.4 3.8Z"/></svg>
+  </a>
+</nav>
+
+  </section>
+
+  <section id="research">
+    <div class="heading">
+      <h2>Selected research</h2>
+      <a href="#publications">All publications <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg>
+</a>
+    </div>
+    <div class="features">
+      
+        
+          <a class="feature" href="#saga">
+            <div class="cover"><img src="/images/saga.webp" alt=""></div>
+            <div class="caption">
+              <h3>SAGA</h3>
+              <small>NeurIPS 2026</small>
+            </div>
+            <p>Visual embeddings</p>
+          </a>
+        
+      
+        
+          <a class="feature" href="#dyneval">
+            <div class="cover"><img src="/images/dyneval.webp" alt=""></div>
+            <div class="caption">
+              <h3>DynEval</h3>
+              <small>ECCV 2026</small>
+            </div>
+            <p>Image generation evaluation</p>
+          </a>
+        
+      
+        
+      
+        
+          <a class="feature" href="#realpc">
+            <div class="cover"><img src="/images/realpc.webp" alt=""></div>
+            <div class="caption">
+              <h3>RealPC</h3>
+              <small>ICCV 2025</small>
+            </div>
+            <p>3D point cloud completion</p>
+          </a>
+        
+      
+        
+      
+    </div>
+  </section>
+
+  <section id="news">
+    <h2>News</h2>
     <ul>
-      <li><time datetime="2025-08">Aug 2025</time><span>Started working as a Pre-Doctoral Fellow at IISc Bangalore, under the supervision of <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a>.</span></li>
-      <li><time datetime="2025-07">Jul 2025</time><span>Graduated from <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a> with a major in Electrical and Electronics Engineering.</span></li>
-      <li><time datetime="2025-06">Jun 2025</time><span>Our paper <a href="https://arxiv.org/pdf/2411.17580">Revisiting Point Cloud Completion: Are We Ready For The Real-World?</a> was accepted at ICCV as a poster.</span></li>
+      <li><time datetime="2026-10">Oct 2026</time><span>Joined MBZUAI as a Research Engineer with <a href="https://salman-h-khan.github.io/">Prof. Salman Khan</a> and <a href="https://sites.google.com/view/fahadkhans/home">Prof. Fahad Khan</a>.</span></li>
+      <li><time datetime="2026-09">Sep 2026</time><span>Our paper <a href="https://shubhangb97.github.io/saga/">SAGA</a> was accepted at NeurIPS as a poster.</span></li>
+      <li><time datetime="2026-06">Jun 2026</time><span>Our paper <a href="https://vcl-iisc.github.io/dyneval/">DynEval</a> was accepted at ECCV as a poster.</span></li>
     </ul>
-  </details>
-</section>
-<section id="publications">
+    <details>
+      <summary>Earlier updates</summary>
+      <ul>
+        <li><time datetime="2025-08">Aug 2025</time><span>Started working as a Pre-Doctoral Fellow at IISc Bangalore, under the supervision of <a href="https://anirbanchakraborty.github.io/">Prof. Anirban Chakraborty</a>.</span></li>
+        <li><time datetime="2025-07">Jul 2025</time><span>Graduated from <a href="https://www.bits-pilani.ac.in/about/bits-foundation/">BITS Pilani</a> with a major in Electrical and Electronics Engineering.</span></li>
+        <li><time datetime="2025-06">Jun 2025</time><span>Our paper <a href="https://arxiv.org/pdf/2411.17580">Revisiting Point Cloud Completion: Are We Ready For The Real-World?</a> was accepted at ICCV as a poster.</span></li>
+      </ul>
+    </details>
+  </section>
+  <section id="publications">
   <div class="heading">
     <h2>Publications</h2>
     <small>* Equal contribution</small>
@@ -113,7 +163,7 @@
     
     <article id="saga">
       <button class="figure" aria-label="Enlarge figure for Beyond Scalar Distances: Semantic Attribute Gradients from Frozen MLLMs for Visual Embeddings">
-        <img src="/tn/publications/images/SAGA-neurips-fig.png" alt="Beyond Scalar Distances: Semantic Attribute Gradients from Frozen MLLMs for Visual Embeddings" loading="lazy">
+        <img src="/tn/publications/images/SAGA-neurips-fig.png" data-full="/publications/images/SAGA-neurips-fig.png" alt="Beyond Scalar Distances: Semantic Attribute Gradients from Frozen MLLMs for Visual Embeddings" loading="lazy">
       </button>
       <div class="info">
         <div class="venue">NeurIPS 2026</div>
@@ -172,7 +222,7 @@ Aves on zero-shot image retrieval.</p>
     
     <article id="dyneval">
       <button class="figure" aria-label="Enlarge figure for DynEval: Holistic Evaluations of T2I Generative Models in the Wild">
-        <img src="/tn/publications/images/dyneval-eccv-fig.png" alt="DynEval: Holistic Evaluations of T2I Generative Models in the Wild" loading="lazy">
+        <img src="/tn/publications/images/dyneval-eccv-fig.png" data-full="/publications/images/dyneval-eccv-fig.png" alt="DynEval: Holistic Evaluations of T2I Generative Models in the Wild" loading="lazy">
       </button>
       <div class="info">
         <div class="venue">ECCV 2026</div>
@@ -219,7 +269,7 @@ this dataset, we perform full fine-tuning of a compact evaluator through a curri
     
     <article id="agents">
       <button class="figure" aria-label="Enlarge figure for A Survey on Foundations and Frontiers of Multimodal Agentic Frameworks: Techniques and Applications">
-        <img src="/tn/publications/images/tmlr-diag.png" alt="A Survey on Foundations and Frontiers of Multimodal Agentic Frameworks: Techniques and Applications" loading="lazy">
+        <img src="/tn/publications/images/tmlr-diag.png" data-full="/publications/images/tmlr-diag.png" alt="A Survey on Foundations and Frontiers of Multimodal Agentic Frameworks: Techniques and Applications" loading="lazy">
       </button>
       <div class="info">
         <div class="venue">TMLR 2026</div>
@@ -279,7 +329,7 @@ systems.</p>
     
     <article id="realpc">
       <button class="figure" aria-label="Enlarge figure for Revisiting Point Cloud Completion: Are We Ready For The Real-World?">
-        <img src="/tn/publications/images/realpc2.png" alt="Revisiting Point Cloud Completion: Are We Ready For The Real-World?" loading="lazy">
+        <img src="/tn/publications/images/realpc2.png" data-full="/publications/images/realpc2.png" alt="Revisiting Point Cloud Completion: Are We Ready For The Real-World?" loading="lazy">
       </button>
       <div class="info">
         <div class="venue">ICCV 2025</div>
@@ -341,7 +391,7 @@ unlike similar methods where accurate backbones are obtained only during later p
     
     <article id="pbft">
       <button class="figure" aria-label="Enlarge figure for An Efficient and Scalable Byzantine Fault Tolerant Consensus for Vehicular Networks">
-        <img src="/tn/publications/images/tvt1.png" alt="An Efficient and Scalable Byzantine Fault Tolerant Consensus for Vehicular Networks" loading="lazy">
+        <img src="/tn/publications/images/tvt1.png" data-full="/publications/images/tvt1.png" alt="An Efficient and Scalable Byzantine Fault Tolerant Consensus for Vehicular Networks" loading="lazy">
       </button>
       <div class="info">
         <div class="venue">TVT 2025</div>
