@@ -9,7 +9,7 @@ code: "https://github.com/stutipathak5/Point-Cloud-Completion"
 key: realpc
 feature: RealPC
 topic: 3D point cloud completion
-takeaway: RealPC reveals how much geometric detail standard completion benchmarks miss in real industrial scans.
+takeaway: "We tested how well models could fill gaps in 3D scans of railway infrastructure. We built a dataset of roughly 40,000 pairs of point clouds and found that models did better when we gave them clues about how the parts of a structure connect."
 bib: |
   @inproceedings{pathak2025realpc,
     title = {{Revisiting Point Cloud Completion: Are We Ready For The Real-World?}},

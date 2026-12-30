@@ -10,7 +10,7 @@ code: "https://github.com/vcl-iisc/dyneval_code"
 key: dyneval
 feature: DynEval
 topic: Image generation evaluation
-takeaway: DynEval checks both image quality and how closely a generated image follows a real user prompt.
+takeaway: "A picture of a red cup beside a blue plate can look convincing even if the prompt asked for the colors the other way around. DynEval asks two questions. How good does it look? How well does it follow the prompt?"
 bib: |
   @inproceedings{marjit2026dyneval,
     title = {{DynEval: Holistic Evaluations of T2I Generative Models in the Wild}},

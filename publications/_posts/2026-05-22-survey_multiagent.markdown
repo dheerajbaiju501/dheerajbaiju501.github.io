@@ -7,7 +7,7 @@ venue: "TMLR"
 arxiv: "https://arxiv.org/pdf/2608.20379"
 code: "https://github.com/rishieraj/awesome-multimodal-agents"
 key: agents
-takeaway: We examine how multimodal agents use vision, language and sound to perceive, plan and act.
+takeaway: "How does an agent decide what to do next when it can see and hear its surroundings? We trace how agents use images, video, and sound to update their memories, make plans, and act."
 bib: |
   @article{mokaria2026survey,
     title = {{A Survey on Foundations and Frontiers of Multimodal Agentic Frameworks: Techniques and Applications}},

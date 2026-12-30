@@ -6,7 +6,7 @@ authors: "Ameya Deshmukh, <strong>Dheeraj Baiju</strong>, Atish Atish, Tejasvi A
 venue: "TVT"
 xplore: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10966015"
 key: pbft
-takeaway: A two-tier consensus protocol reduces the communication cost of reaching agreement in vehicular networks.
+takeaway: "As more vehicles join a network, the number of messages they exchange to reach agreement can grow quickly. We group nearby vehicles so they can settle local decisions within the group and involve the wider network when needed."
 bib: |
   @article{deshmukh2025consensus,
     title = {{An Efficient and Scalable Byzantine Fault Tolerant Consensus for Vehicular Networks}},

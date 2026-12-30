@@ -9,7 +9,7 @@ project: "https://shubhangb97.github.io/saga/"
 key: saga
 feature: SAGA
 topic: Visual embeddings
-takeaway: SAGA teaches image encoders which visual attributes distinguish two images, using feedback from a frozen multimodal model.
+takeaway: "Two images can share a label and still differ in important ways. We use a multimodal model to teach an image encoder which details matter. Once training is complete, the encoder can search for similar images on its own."
 bib: |
   @inproceedings{bhatnagar2026saga,
     title = {{Beyond Scalar Distances: Semantic Attribute Gradients from Frozen MLLMs for Visual Embeddings}},
