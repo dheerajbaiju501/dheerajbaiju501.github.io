@@ -9,11 +9,10 @@ cv: "https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=
       <img src="{{ site.baseurl }}/favicon.svg" width="36" height="36" alt="">
     </a>
     <nav aria-label="Main">
-      <a href="#about" aria-current="location">About</a>
-      <a href="#research">Research</a>
+      <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="{{ page.cv }}" class="cv">CV {% include arrow.html %}</a>
+      <a href="{{ page.cv }}" class="cv">CV</a>
     </nav>
     <button class="theme" aria-label="Switch to dark mode">
       <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
@@ -26,7 +25,7 @@ cv: "https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=
 <main>
   <section id="about" aria-labelledby="name">
     <div class="identity">
-      <h1 id="name">Dheeraj Baiju<span>.</span></h1>
+      <h1 id="name">Dheeraj Baiju</h1>
       <p class="role">Research Engineer at <strong>MBZUAI</strong></p>
     </div>
     <div class="photo">
@@ -42,27 +41,6 @@ cv: "https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=
       </details>
     </div>
     {% include profiles.html %}
-  </section>
-
-  <section id="research">
-    <div class="heading">
-      <h2>Selected research</h2>
-      <a href="#publications">All publications {% include arrow.html %}</a>
-    </div>
-    <div class="features">
-      {% for post in site.categories.publications %}
-        {% if post.feature %}
-          <a class="feature" href="#{{ post.key }}">
-            <div class="cover"><img src="{{ site.baseurl }}/images/{{ post.key }}.webp" alt=""></div>
-            <div class="caption">
-              <h3>{{ post.feature }}</h3>
-              <small>{{ post.venue }} {{ post.date | date: "%Y" }}</small>
-            </div>
-            <p>{{ post.topic }}</p>
-          </a>
-        {% endif %}
-      {% endfor %}
-    </div>
   </section>
 
   <section id="news">
@@ -81,7 +59,7 @@ cv: "https://drive.google.com/file/d/198PN8fyeBXCBzQtfaa9ykCXOMMQu_h7Y/view?usp=
       </ul>
     </details>
   </section>
-  {% include publications.html %}
+  <div id="research">{% include publications.html %}</div>
 </main>
 {% include footer.html %}
 <dialog>

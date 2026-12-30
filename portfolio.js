@@ -23,19 +23,6 @@
   };
   updateTheme();
 
-  const sections = all("main > section");
-  const links = all('.bar nav a[href^="#"]');
-  function highlightSection() {
-    const current = sections.filter(section => section.getBoundingClientRect().top <= 110).pop();
-    for (const link of links) {
-      if (link.hash === "#" + current?.id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-  }
-  window.addEventListener("scroll", highlightSection, { passive: true });
-  window.addEventListener("resize", highlightSection);
-  highlightSection();
-
   all("article").forEach((article) => {
     const expand = article.querySelector(".expand"),
       text = article.querySelector(".abstract");
@@ -44,10 +31,11 @@
       expand.setAttribute("aria-expanded", String(!text.hidden));
       expand.textContent = text.hidden ? "Abstract +" : "Abstract −";
     };
-    article.querySelector(".figure").onclick = () => {
-      const img = article.querySelector("img").cloneNode();
-      img.loading = "eager";
-      img.src = img.dataset.full;
+    const figure = article.querySelector(".figure");
+    if (figure) figure.onclick = () => {
+      const img = new Image();
+      img.alt = article.querySelector("h3").textContent;
+      img.src = figure.dataset.full;
       box.replaceChildren(img);
       modal.setAttribute("aria-label", img.alt);
       modal.showModal();

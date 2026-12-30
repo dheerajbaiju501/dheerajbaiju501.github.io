@@ -6,20 +6,18 @@
   {% for post in site.categories.publications %}
     {% assign paper = post.arxiv | default: post.page_url | default: post.xplore %}
     <article id="{{ post.key | default: post.slug }}">
-      <button class="figure" aria-label="Enlarge figure for {{ post.title | escape }}">
-        <img src="{{ site.baseurl }}/tn{{ post.image }}" data-full="{{ site.baseurl }}{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
-      </button>
       <div class="info">
         <div class="venue">{{ post.venue }} {{ post.date | date: "%Y" }}</div>
         <h3>{% if paper %}<a href="{{ paper }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</h3>
         <p class="authors">{{ post.authors }}</p>
         {% if post.takeaway %}<p class="take">{{ post.takeaway }}</p>{% endif %}
         <div class="actions">
-          {% if paper %}<a href="{{ paper }}">Paper ↗</a>{% endif %}
+          {% if paper %}<a href="{{ paper }}">Paper</a>{% endif %}
           {% assign resources = "project,code,dataset,demo,video,poster,slides" | split: "," %}
           {% for resource in resources %}
-            {% if post[resource] %}<a href="{{ post[resource] }}">{{ resource | capitalize }} ↗</a>{% endif %}
+            {% if post[resource] %}<a href="{{ post[resource] }}">{{ resource | capitalize }}</a>{% endif %}
           {% endfor %}
+          {% if post.image %}<button class="figure" data-full="{{ site.baseurl }}{{ post.image }}" aria-label="View figure for {{ post.title | escape }}">Figure</button>{% endif %}
           <button class="expand" aria-expanded="false">Abstract +</button>
           {% if post.bib %}<button class="cite">BibTeX</button>{% endif %}
         </div>
